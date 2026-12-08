@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'screens/home_screen.dart';
 import 'screens/search_screen.dart';
+import 'screens/favorites_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -33,14 +34,6 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int selectedIndex = 0;
 
-  final List<Widget> screens = [
-    const HomeScreen(),
-    const SearchScreen(),
-    const Center(
-      child: Text('Favorites coming soon'),
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -51,7 +44,14 @@ class _MainScreenState extends State<MainScreen> {
       ),
       body: IndexedStack(
         index: selectedIndex,
-        children: screens,
+        children: [
+          const HomeScreen(),
+          const SearchScreen(),
+          if (selectedIndex == 2)
+            const FavoritesScreen()
+          else
+            const SizedBox(),
+        ],
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: selectedIndex,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/meal.dart';
 import '../services/meal_api.dart';
+import '../services/favorites_storage.dart';
 
 class MealDetailScreen extends StatefulWidget {
   final String mealId;
@@ -15,11 +16,15 @@ class MealDetailScreen extends StatefulWidget {
       _MealDetailScreenState();
 }
 
-class _MealDetailScreenState extends State<MealDetailScreen> {
+class _MealDetailScreenState
+    extends State<MealDetailScreen> {
   final MealApi api = MealApi();
+  final FavoritesStorage storage = FavoritesStorage();
 
   Meal? meal;
   bool isLoading = true;
+  bool isFavorite = false;
+  bool isSaving = false;
   String error = '';
 
   @override
@@ -35,21 +40,68 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
     });
 
     try {
-      final result = await api.fetchMealDetails(widget.mealId);
+      final result =
+          await api.fetchMealDetails(widget.mealId);
+
+      final saved =
+          await storage.isFavorite(widget.mealId);
 
       if (!mounted) return;
 
       setState(() {
         meal = result;
+        isFavorite = saved;
         isLoading = false;
       });
     } catch (e) {
       if (!mounted) return;
 
       setState(() {
-        error = 'Unable to load meal details.';
+        error = 'Unable to load meal details';
         isLoading = false;
       });
+    }
+  }
+
+  Future<void> toggleFavorite() async {
+    if (meal == null || isSaving) return;
+
+    setState(() {
+      isSaving = true;
+    });
+
+    try {
+      final saved = await storage.toggleFavorite(meal!);
+
+      if (!mounted) return;
+
+      setState(() {
+        isFavorite = saved;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            isFavorite
+                ? 'Added to favorites'
+                : 'Removed from favorites',
+          ),
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Unable to save favorites'),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          isSaving = false;
+        });
+      }
     }
   }
 
@@ -60,6 +112,22 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
         title: Text(meal?.name ?? 'Meal Details'),
         backgroundColor: Colors.green,
         foregroundColor: Colors.white,
+        actions: [
+          IconButton(
+            icon: Icon(
+              isFavorite
+                  ? Icons.favorite
+                  : Icons.favorite_border,
+              color: isFavorite
+                  ? Colors.red
+                  : Colors.white,
+            ),
+            onPressed: meal == null || isLoading ||
+                    isSaving || error.isNotEmpty
+                ? null
+                : toggleFavorite,
+          ),
+        ],
       ),
       body: buildBody(),
     );
