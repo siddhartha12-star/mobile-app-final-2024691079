@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'screens/home_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -22,12 +23,7 @@ class MyApp extends StatelessWidget {
           backgroundColor: Colors.green,
           foregroundColor: Colors.white,
         ),
-        body: const Center(
-          child: Text(
-            'Welcome to Sidd\'s Kitchen',
-            style: TextStyle(fontSize: 24),
-          ),
-        ),
+        body: const HomeScreen(),
       ),
     );
   }
