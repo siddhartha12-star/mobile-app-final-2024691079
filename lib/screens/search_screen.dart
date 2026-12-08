@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/meal.dart';
 import '../services/meal_api.dart';
+import '../widgets/meal_card.dart';
 import 'meal_detail_screen.dart';
 
 class SearchScreen extends StatefulWidget {
@@ -21,7 +22,9 @@ class _SearchScreenState extends State<SearchScreen> {
   String lastQuery = '';
 
   Future<void> search() async {
-    if (controller.text.trim().isEmpty || isLoading) return;
+    if (controller.text.trim().isEmpty || isLoading) {
+      return;
+    }
 
     lastQuery = controller.text.trim();
     await loadMeals();
@@ -47,7 +50,7 @@ class _SearchScreenState extends State<SearchScreen> {
       if (!mounted) return;
 
       setState(() {
-        error = 'Unable to search meals';
+        error = 'Unable to search meals.';
         isLoading = false;
       });
     }
@@ -64,7 +67,7 @@ class _SearchScreenState extends State<SearchScreen> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(12),
           child: TextField(
             controller: controller,
             onSubmitted: (value) => search(),
@@ -73,7 +76,7 @@ class _SearchScreenState extends State<SearchScreen> {
               border: const OutlineInputBorder(),
               suffixIcon: IconButton(
                 icon: const Icon(Icons.search),
-                onPressed: isLoading ? null : search,
+                onPressed: search,
               ),
             ),
           ),
@@ -109,7 +112,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
     if (!hasSearched) {
       return const Center(
-        child: Text('Search for a meal'),
+        child: Text('Search for your favorite meal'),
       );
     }
 
@@ -124,29 +127,18 @@ class _SearchScreenState extends State<SearchScreen> {
       itemBuilder: (context, index) {
         final meal = meals[index];
 
-        return Card(
-          child: ListTile(
-            leading: Image.network(
-              meal.image,
-              width: 70,
-              height: 70,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) {
-                return const Icon(Icons.restaurant);
-              },
-            ),
-            title: Text(meal.name),
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => MealDetailScreen(
-                    mealId: meal.id,
-                  ),
+        return MealCard(
+          meal: meal,
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => MealDetailScreen(
+                  mealId: meal.id,
                 ),
-              );
-            },
-          ),
+              ),
+            );
+          },
         );
       },
     );

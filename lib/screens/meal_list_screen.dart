@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/meal.dart';
 import '../services/meal_api.dart';
+import '../widgets/meal_card.dart';
 import 'meal_detail_screen.dart';
 
 class MealListScreen extends StatefulWidget {
@@ -98,31 +99,18 @@ class _MealListScreenState extends State<MealListScreen> {
       itemBuilder: (context, index) {
         final meal = meals[index];
 
-        return Card(
-          margin: const EdgeInsets.all(8),
-          child: ListTile(
-            leading: Image.network(
-              meal.image,
-              width: 70,
-              height: 70,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) {
-                return const Icon(Icons.restaurant);
-              },
-            ),
-            title: Text(meal.name),
-            trailing: const Icon(Icons.arrow_forward_ios),
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => MealDetailScreen(
-                    mealId: meal.id,
-                  ),
+        return MealCard(
+          meal: meal,
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => MealDetailScreen(
+                  mealId: meal.id,
                 ),
-              );
-            },
-          ),
+              ),
+            );
+          },
         );
       },
     );

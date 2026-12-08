@@ -34,6 +34,49 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int selectedIndex = 0;
 
+  void showAbout() {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('About Me'),
+          content: const Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CircleAvatar(
+                radius: 55,
+                backgroundImage: AssetImage(
+                  'assets/profile.jpg',
+                ),
+              ),
+              SizedBox(height: 15),
+              Text(
+                'KHADKA SIDDHARTHA',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 10),
+              Text('Student ID: 2024691079'),
+              Text('Kyungsung University'),
+              Text('Mobile App Design'),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: const Text('Close'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -41,6 +84,12 @@ class _MainScreenState extends State<MainScreen> {
         title: const Text("Sidd's Kitchen"),
         backgroundColor: Colors.green,
         foregroundColor: Colors.white,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            onPressed: showAbout,
+          ),
+        ],
       ),
       body: IndexedStack(
         index: selectedIndex,
