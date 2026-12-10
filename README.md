@@ -20,9 +20,9 @@ The meal information is provided by TheMealDB API.
 
 ## Flutter Version
 
-- Flutter: 3.47.9
-- Channel: Stable
-- Dart: 3.13.7
+Flutter 3.47.9 • channel stable • https://github.com/flutter/flutter.git
+
+Dart 3.13.7
 
 ## Application Features
 
@@ -32,12 +32,14 @@ The meal information is provided by TheMealDB API.
 - View ingredients and measurements
 - Read cooking instructions
 - Search meals by name
+- Display a message when no meals are found
 - Add and remove favorite meals
 - Save favorites using SharedPreferences
 - Bottom navigation bar
 - Loading indicators
 - Error messages and Retry button
-- Personalized About dialog
+- Personalized application theme
+- About dialog with student information and photograph
 - Reusable meal card widget
 
 ## Technologies Used
@@ -52,8 +54,8 @@ The meal information is provided by TheMealDB API.
 
 ## How to Run the Application
 
-1. Clone or download this repository.
-2. Open the project in Visual Studio Code.
+1. Clone or download this GitHub repository.
+2. Open the project folder in Visual Studio Code.
 3. Install the required dependencies:
 
 ```bash
@@ -61,11 +63,15 @@ flutter pub get
 ```
 
 4. Start an Android emulator.
-5. Run the application:
+5. Select the Android emulator as the target device.
+6. Run the application:
 
 ```bash
 flutter run
 ```
+
+An internet connection is required to retrieve
+meal information from TheMealDB API.
 
 ## Project Structure
 
@@ -110,6 +116,8 @@ test/
 The application uses TheMealDB API to retrieve
 food categories, meal information and recipes.
 
+API Base URL:
+
 https://www.themealdb.com/api/json/v1/1/
 
 ## Testing
@@ -119,7 +127,8 @@ The application was manually tested on an Android emulator.
 Manual tests included:
 
 - Food category display
-- Meal list and recipe details
+- Meal list display
+- Recipe details and ingredients
 - Meal search
 - Adding and removing favorites
 - Favorites persistence after restarting
@@ -127,7 +136,7 @@ Manual tests included:
 - Retry button
 - About dialog
 
-Three automated widget tests were also completed:
+Three automated widget tests were completed:
 
 - Search field display
 - Meal name input
@@ -140,6 +149,15 @@ Run the tests using:
 ```bash
 flutter test
 ```
+
+Check the code using:
+
+```bash
+flutter analyze
+```
+
+The project was also cloned into a separate folder
+from GitHub and successfully tested on an Android emulator.
 
 ## Screenshots
 
@@ -172,6 +190,10 @@ Allows users to search for meals by name.
 Displays the user's saved favorite meals.
 
 <img src="screenshots/favorites.png" width="300">
+
+## Optional Extensions
+
+No optional extensions implemented.
 
 ## Conclusion
 
